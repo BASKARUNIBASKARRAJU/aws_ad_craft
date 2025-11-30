@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.log
+.DS_Store
+*.pem
+*.key
+.vscode/
+*.swp
+*.swo
+*~
+.idea/
+dist/
+build/
+coverage/

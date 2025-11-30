@@ -1,0 +1,23 @@
+# Systemd Service File for AI AdCraft Studio
+# Copy this to /etc/systemd/system/adcraft.service
+
+[Unit]
+Description=AI AdCraft Studio - Ad Copy Generator
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/home/ec2-user/ai-adcraft-studio
+Environment="NODE_ENV=production"
+Environment="PORT=3000"
+EnvironmentFile=/home/ec2-user/ai-adcraft-studio/.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=adcraft
+
+[Install]
+WantedBy=multi-user.target

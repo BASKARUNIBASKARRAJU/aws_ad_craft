@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI AdCraft Studio - Transform Images into Compelling Ad Copy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Floating Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">✨</div>
+        <div>
+          <h1>AI AdCraft Studio</h1>
+          <p class="subtitle">Transform product images into compelling advertisement copy with the power of AI</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="loginContainer" style="display: block;">
+      <div class="panel">
+        <div class="panel-title">
+          <div class="panel-icon">🔐</div>
+          Login to AI AdCraft Studio
+        </div>
+        
+        <div class="auth-container">
+          <input id="email" type="email" placeholder="Email" class="auth-input" />
+          <input id="password" type="password" placeholder="Password (min 6 chars)" class="auth-input" />
+          <div class="button-group">
+            <button id="loginBtn" class="btn-auth">🔑 Login</button>
+            <button id="registerBtn" class="btn-auth btn-secondary">📝 Register</button>
+          </div>
+          <div class="status" id="authStatus"></div>
+        </div>
+      </div>
+    </main>
+
+    <main class="main-content" id="appContainer" style="display: none;">
+      <div class="panel">
+        <div class="panel-title">
+          <div class="panel-icon">👤</div>
+          Account
+        </div>
+        
+        <div class="auth-container">
+          <div class="status" id="userInfo" style="text-align: center; font-size: 1.1rem;"></div>
+          <div class="button-group">
+            <button id="logoutBtn" class="btn-auth btn-secondary" style="width: 100%;">🚪 Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <div class="panel-icon upload-icon">🖼️</div>
+          Upload Product Image
+        </div>
+        
+        <div class="file-upload">
+          <input id="file" type="file" accept="image/*" class="file-input" />
+          <div class="file-drop-zone" id="dropZone">
+            <div class="upload-content">
+              <div class="upload-icon-large">📤</div>
+              <div class="upload-text">Drop your image here or click to browse</div>
+              <div class="upload-hint">Supports JPG, PNG, GIF up to 10MB</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-container" id="previewContainer">
+          <img id="preview" alt="Product preview" />
+        </div>
+
+        <div class="button-group">
+          <button id="go" disabled>
+            <span id="buttonText">✨ Generate Ad Copy</span>
+          </button>
+          <button id="clear" class="btn-secondary">🗑️ Clear</button>
+        </div>
+
+        <div class="status" id="status"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <div class="panel-icon output-icon">🪄</div>
+          Generated Ad Copy
+        </div>
+        
+        <div class="output-container">
+          <button class="copy-button" id="copyButton" title="Copy to clipboard">
+            <span class="copy-icon">📋</span>
+            <span class="copy-text">Copy</span>
+          </button>
+          <textarea 
+            id="output" 
+            readonly 
+            placeholder="Your AI-generated advertisement copy will appear here... Upload an image to get started! 🚀"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <div class="panel-icon">📜</div>
+          History
+        </div>
+        
+        <div id="historyList" class="history-list">
+          <div class="history-empty">Generate your first ad to see history</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <span class="tech-badge">
+          <div class="gemini-icon">G</div>
+          Powered by Gemini 2.5 Flash
+        </span>
+        <span class="tech-badge">
+          ☁️ AWS EC2 Hosted
+        </span>
+        <span class="tech-badge">
+          🔒 Secure Backend API
+        </span>
+      </div>
+      <p style="margin-top: 1rem;">Built with ❤️ for creating amazing advertisements</p>
+    </footer>
+  </div>
+ 
+  <script src="app.js"></script>
+</body>
+</html>
